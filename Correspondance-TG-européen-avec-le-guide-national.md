@@ -2,7 +2,7 @@
 | :--------------- |:---------------:| -----:|
 |"TG Requirement C.1: metadata/2.0/req/common/xml-schema
 INSPIRE metadata records shall be encoded in XML format valid against one of the following XML Schemas: - [CSW2 AP ISO] XML Schema13, - [ISO 19139] XML Schema as available in the ISO repository14, or - [ISO 19139] XML Schema as available in the OGC schema repository15. All three of these XML Schemas declare the same namespace http://www.isotc211.org/2005/gmd.
-The metadata identification info property for INSPIRE Spatial Data Services shall be encoded using the service metadata XML Schema available in the OGC schema repository. This schema is an XML implementation of the [ISO 19119] service metadata, and it declares the namespace http://www.isotc211.org/2005/srv."|; Exigence E1||
+The metadata identification info property for INSPIRE Spatial Data Services shall be encoded using the service metadata XML Schema available in the OGC schema repository. This schema is an XML implementation of the [ISO 19119] service metadata, and it declares the namespace http://www.isotc211.org/2005/srv."|Exigence XX||
 "TG Requirement C.2: metadata/2.0/req/common/root-element
 The metadata for an INSPIRE data set, data set series or service shall be encoded using exactly one gmd:MD_Metadata element as specified in the XML Schema rules and in the TG Requirements of the Conformance Classes in this specification. Additionally the requirements of [ISO 19139], [ISO 19115] and [ISO 19119] shall be followed for describing the metadata records in cases where neither the XML Schemas nor the TG Requirements in this specification require otherwise."
 "TG Requirement C.3: metadata/2.0/req/common/code-list-value
@@ -14,8 +14,11 @@ The first gmd:identificationInfo property of gmd:MD_Metadata element shall conta
 "TG Recommendation 1.1: metadata/2.0/rec/datasets-and-series/md-element-id
 The gmd:MD_DataIdentification elements should contain a unique identifier of the element itself to be used for referring from within the Spatial Data Service metadata records to indicate a coupled resource. This identifier should be provided as the value of attribute id of gmd:MD_DataIdentification element. This identifier should be persistent for a particular data set or service, and unique within the all the id elements of the metadata record document and other XML documents it may appear in (like GetRecords responses of Discovery Service). The persistence of the id attributes is important to prevent breaking the coupled resource links between the service metadata and the data set metadata.
 NOTE A unique identifier of the gmd:MD_DataIdentification element is not necessary when building the coupled resource link by providing a Unique Resource Identifier that is resolved to a URL containing an abstract pointer to the gmd:MD_DataIdentification element (see section 4.1.2.4)."
-"TG Requirement C.8: metadata/2.0/req/common/resource-title
-A human readable, non-empty title of the described data set, data set series or service shall be provided. It shall be encoded using the gmd:citation/gmd:CI_Citation/gmd:title element with a Non-empty Free Text Element content in the language of the metadata. The multiplicity of the element is 1."
+|"TG Requirement C.8: metadata/2.0/req/common/resource-title
+A human readable, non-empty title of the described data set, data set series or service shall be provided. It shall be encoded using the gmd:citation/gmd:CI_Citation/gmd:title element with a Non-empty Free Text Element content in the language of the metadata. The multiplicity of the element is 1."|EXIGENCE INSPIRE E1 :
+●	L’intitulé (ou le titre) de la ressource doit être un nom caractéristique et souvent unique sous lequel la ressource est connue.
+●	Cet élément est une chaîne de caractères obligatoire (texte libre) et ne peut pas être répété.
+||
 "TG Recommendation C.3: metadata/2.0/rec/common/resource-title
 The Resource title should be concise and clearly understandable. It should not contain unexplained acronyms or abbreviations. It is recommended a maximum length of 250 characters and keeping the similarity with the original title of the resource, in the sense of the ‘official naming’.
 If the data or service is part of a larger project, it is recommended to indicate the Project at the end of the title, in brackets. In case of Project names, abbreviations are allowed, as long as the rest of the title follows the guidelines above and the abbreviation is spelled out immediately in the abstract."
